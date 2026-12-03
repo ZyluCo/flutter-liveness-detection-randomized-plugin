@@ -210,7 +210,9 @@ class _LivenessDetectionScreenState extends State<LivenessDetectionView> {
     } else {
       _cameraIndex = availableCams.indexOf(
         availableCams.firstWhere(
-            (element) => element.lensDirection == CameraLensDirection.front),
+          (element) => element.lensDirection == CameraLensDirection.front,
+          orElse: () => availableCams.first,
+        ),
       );
     }
     if (!widget.config.startWithInfoScreen) {
@@ -456,11 +458,9 @@ class _LivenessDetectionScreenState extends State<LivenessDetectionView> {
           showDurationUiText: widget.config.showDurationUiText,
           isDarkMode: widget.isDarkMode,
           isFaceDetected: _faceDetectedState,
-          camera: Transform(
-            alignment: Alignment.center,
-            transform: Matrix4.rotationY(3.14159),
-            child: CameraPreview(_cameraController!),
-          ),
+          // The `camera` plugin already mirrors the front camera on both iOS and Android, so the
+          // preview must not be flipped again here (that made it look like a rear camera).
+          camera: CameraPreview(_cameraController!),
           key: _stepsKey,
           steps: widget.config.useCustomizedLabel
               ? customizedLivenessLabel(widget.config.customizedLabel!)

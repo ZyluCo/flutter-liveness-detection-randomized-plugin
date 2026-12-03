@@ -1,12 +1,12 @@
 name: flutter_liveness_detection_randomized_plugin
 description: "A Flutter plugin for liveness detection with randomized challenge response method"
-version: 1.0.6+1
+version: 1.0.7
 homepage: "https://bagussubagja.vercel.app"
 repository: "https://github.com/bagussubagja/flutter-liveness-detection-randomized-plugin"
 
 environment:
-  sdk: ^3.5.3
-  flutter: '>=3.3.0'
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
 
 dependencies:
   flutter:
@@ -18,7 +18,7 @@ dependencies:
   image: ^4.3.0
   lottie: ^3.3.1
   collection: ^1.18.0
-  screen_brightness: ^2.1.2
+  screen_brightness: ^2.1.10
 
 dependency_overrides:
   camera_android_camerax: 0.6.10+1

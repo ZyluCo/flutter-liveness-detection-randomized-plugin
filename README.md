@@ -29,7 +29,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  flutter_liveness_detection_randomized_plugin: ^1.0.5
+  flutter_liveness_detection_randomized_plugin: ^1.0.7
 ```
 
 ## Customized Steps Label
@@ -84,3 +84,10 @@ Add camera usage description to Info.plist:
 <key>NSCameraUsageDescription</key>
 <string>Camera access is required for liveness detection</string>
 ```
+
+Minimum iOS deployment target: 15.0 (required by ML Kit). Requires Flutter 3.44.0 or newer.
+
+This plugin uses [`google_mlkit_face_detection`](https://pub.dev/packages/google_mlkit_face_detection), which ships ML Kit through Swift Package Manager. Following that package's [setup instructions](https://pub.dev/packages/google_mlkit_face_detection#swift-package-manager-setup), your app needs two extra steps. This plugin does **not** add them for you, so both are required:
+
+1. **Linker flags.** In Xcode, open `ios/Runner.xcworkspace`, select the **Runner** target, go to **Build Settings > Linking > Other Linker Flags** and add `-ObjC` and `-all_load`. Without them the app can crash as soon as the camera opens with an error like `-[MLKITx_CCTLogContext hashForFilePath]: unrecognized selector`.
+2. **Model bundle.** Swift Package Manager does not copy ML Kit's model file into the app. Download `GoogleMVFaceDetectorResources.bundle` from the [`google-mlkit-swiftpm` 9.0.3 release](https://github.com/d-date/google-mlkit-swiftpm/releases/tag/9.0.3) (unzip it) and add it to the Runner target under **Build Phases > Copy Bundle Resources**. The [example app](example/ios/download_mlkit_bundles.sh) has a script that downloads it.
