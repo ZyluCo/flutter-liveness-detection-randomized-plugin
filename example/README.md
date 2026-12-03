@@ -2,6 +2,18 @@
 
 Demonstrates how to use the flutter_liveness_detection_randomized_plugin plugin.
 
+## iOS setup (required before running on iOS)
+
+The ML Kit model file is not committed. Download it once after cloning:
+
+```
+cd ios
+./download_mlkit_bundles.sh
+```
+
+Without it the iOS build fails with `Build input file cannot be found: .../mlkit_bundles/GoogleMVFaceDetectorResources.bundle`.
+To run on a physical device, also select your own Team and a unique Bundle Identifier in Xcode (Runner > Signing & Capabilities).
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
